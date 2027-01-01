@@ -1,8 +1,12 @@
+import type { DishArt } from "@/components/art";
+
 export interface MenuItem {
   name: string;
   price?: string;
   description: string;
   popular?: boolean;
+  /** Extra words the menu search should match. */
+  keywords?: string;
 }
 
 export interface MenuCategory {
@@ -18,47 +22,53 @@ export interface MenuSection {
   categories: MenuCategory[];
 }
 
-export const popularPicks: MenuItem[] = [
+export interface PopularPick extends MenuItem {
+  art: DishArt;
+  /** Path in /public, e.g. "/images/burger.jpg". Replaces the illustration when set. */
+  photo?: string;
+}
+
+export const popularPicks: PopularPick[] = [
   {
     name: "Mother Clucker",
+    art: "mother-clucker",
     price: "$14",
     description:
       "Our #1 seller. An open-faced cheddar jalapeno biscuit topped with garlic cheese breakfast potatoes, 2 scrambled eggs, smothered in made-from-scratch sausage gravy and topped with fried hot honey chicken breast and cowboy candy.",
-    popular: true,
   },
   {
     name: "Famous Cinnamon Bun",
+    art: "bun",
     description:
       "Try our famous cinnamon bun. You won't regret it or forget it!",
-    popular: true,
   },
   {
     name: "Texas Benedict",
+    art: "texas-benedict",
     price: "$15",
     description:
       "An open-faced cheddar jalapeno biscuit topped with garlic cheese breakfast potatoes, 2 scrambled eggs, smothered in made-from-scratch sausage gravy and topped with Texas smoked brisket. Texas-sized, Aggie-approved.",
-    popular: true,
   },
   {
     name: "Brisket Nachos",
+    art: "nachos",
     price: "$15",
     description:
       "Crispy corn tortilla chips loaded with house-made queso blanco, smoked brisket, pico de gallo, BBQ sauce, chipotle cream, jalapenos, and guacamole.",
-    popular: true,
   },
   {
     name: "Original Sandy Buns Burger",
+    art: "burger",
     price: "$13",
     description:
       "Burger patty with cheese, lettuce, tomato, pickles, onions, and served with house made special sauce all on a fresh-made bun. Served with fries.",
-    popular: true,
   },
   {
     name: "Buffalo Chicken Sandwich",
+    art: "buffalo",
     price: "$14",
     description:
       "Hand-breaded chicken breast tossed in house-made buffalo sauce, blue cheese, lettuce, tomatoes, pickles, and onions with ranch on a fresh-made bun. Served with fries.",
-    popular: true,
   },
 ];
 
@@ -95,6 +105,7 @@ export const menuSections: MenuSection[] = [
           },
           {
             name: "Avocado Toast",
+            keywords: "veggie vegetarian",
             price: "$10",
             description:
               "2 slices of house-made 9-grain bread topped with smashed avocado, sea salt, lime, drizzled with garlic aioli, and garnished with tomatoes and a lime.",
@@ -404,7 +415,7 @@ export const menuSections: MenuSection[] = [
           {
             name: "Famous Cinnamon Buns",
             description:
-              "Our signature cinnamon bun — the reason many people walk through the door.",
+              "Our signature cinnamon bun, the reason many people walk through the door.",
           },
           {
             name: "Chocolate Chip Cookies",
