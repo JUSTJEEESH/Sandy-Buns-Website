@@ -7,7 +7,7 @@ const { hours } = siteConfig;
 const facts = [
   ["Where", "On the main road through West End. Walking from Half Moon Bay, look left for the blue porch with a bun on the roof."],
   ["Hours", `${hours.days}, ${hours.time}. ${hours.closedText}. Come early, things sell out.`],
-  ["Paying", "Cash (US dollars or lempiras), PayPal or bank transfer. No cards."],
+  ["Paying", "Cards, cash (US dollars or lempiras), PayPal or bank transfer."],
   ["Good to know", "Dog-friendly patio, free WiFi, bottomless coffee and a take-a-book, leave-a-book shelf. No reservations."],
 ];
 

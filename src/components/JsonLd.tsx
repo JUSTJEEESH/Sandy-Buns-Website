@@ -44,7 +44,7 @@ function RestaurantJsonLd() {
     priceRange: "$2-$17",
     menu: `${siteConfig.url}/menu`,
     acceptsReservations: "No",
-    paymentAccepted: "Cash, PayPal, Bank transfer",
+    paymentAccepted: "Cash, Credit Card, Debit Card, PayPal, Bank transfer",
     currenciesAccepted: "USD, HNL",
     sameAs: [siteConfig.social.facebook, siteConfig.social.instagram],
     amenityFeature: [

@@ -1,7 +1,7 @@
 const whatsappNumber = "50496756363";
 
 /**
- * Google and RoatanYP list Saturday as closed, other sources list it as open.
+ * Confirmed open on Saturdays, January 2027. Some listings still say closed.
  * Flip this one value and every page, the live status and the SEO data follow.
  */
 const openSaturdays = true;
