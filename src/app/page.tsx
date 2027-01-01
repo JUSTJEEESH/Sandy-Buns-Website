@@ -1,315 +1,195 @@
 import Link from "next/link";
 import Image from "next/image";
-import FadeInSection from "@/components/FadeInSection";
-import ImagePlaceholder from "@/components/ImagePlaceholder";
+import Billboards from "@/components/Billboards";
+import HeroBun from "@/components/HeroBun";
+import Anatomy from "@/components/Anatomy";
+import Faq from "@/components/Faq";
+import FindUs from "@/components/FindUs";
+import OpenStatus from "@/components/OpenStatus";
+import { PinIcon } from "@/components/icons";
+import { Boat, Cloud, Dish, Palm, Porch, Porthole, Rays, Star, Waves } from "@/components/art";
+import { popularPicks } from "@/lib/menuData";
+import { headline, reviews, scores } from "@/lib/reviews";
 import { siteConfig } from "@/lib/siteConfig";
-import { FAQAccordion } from "@/components/FAQAccordion";
-import { FAQJsonLd } from "@/components/JsonLd";
+
+const [hero, ...favorites] = popularPicks;
+
+// Five tiles on a six-column grid: two wide, then three.
+const tiles = [
+  "bg-sea text-white lg:col-span-3",
+  "bg-coral lg:col-span-3",
+  "bg-sea-bright lg:col-span-2",
+  "bg-sun lg:col-span-2",
+  "bg-sun-light lg:col-span-2",
+];
 
 export default function Home() {
   return (
     <>
-      {/* Hero Section */}
-      <section className="relative min-h-[90vh] flex items-center justify-center overflow-hidden bg-driftwood">
-        <div className="absolute inset-0 bg-gradient-to-b from-driftwood/90 via-driftwood/70 to-driftwood/90" />
+      <section className="relative isolate h-[calc(100svh-72px)] max-h-[900px] min-h-[700px] overflow-hidden bg-sun md:min-h-[600px]">
+        {/* The sunrise: bun, rays, sea */}
+        <div className="absolute bottom-[17%] left-1/2 aspect-square w-[min(86vw,35svh)] -translate-x-1/2 translate-y-[44%] md:bottom-[20%] md:left-auto md:right-[4%] md:w-[min(46vw,66svh,620px)] md:translate-x-0 md:translate-y-[24%]">
+          <Rays className="turn pointer-events-none absolute left-1/2 top-1/2 -ml-[1700px] -mt-[1700px] h-[3400px] w-[3400px] max-w-none" />
+          <HeroBun />
+        </div>
+        <Cloud className="absolute right-[44%] top-[7%] hidden w-40 lg:block" />
+        <Cloud className="absolute -right-10 top-[16%] hidden w-52 md:block" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[20%] md:h-[23%]">
+          <Boat className="bob absolute -top-9 left-[7%] w-24 md:-top-14 md:left-[38%] md:w-36" />
+          <Waves color="#22B3BD" className="drift-slow absolute top-0 h-full w-[200%] max-w-none" />
+          <Waves color="#1399A5" count={16} className="drift absolute top-[28%] h-full w-[200%] max-w-none" />
+          <Waves color="#0B7A86" count={10} className="drift-slow absolute top-[58%] h-full w-[200%] max-w-none" />
+        </div>
+        <Palm className="pointer-events-none absolute -bottom-6 -right-28 hidden h-[78%] xl:block" />
 
-        <div className="relative z-10 mx-auto max-w-container px-6 text-center py-32">
-          <Image
-            src="/images/sandy-buns-logo.jpg"
-            alt="Sandy Buns Bakery & Cafe logo — best breakfast in West End, Roatán, Honduras"
-            width={140}
-            height={140}
-            className="mx-auto rounded-full shadow-2xl mb-8 border-4 border-cream/30"
-            priority
-          />
-          <h1 className="font-heading text-4xl md:text-6xl lg:text-7xl text-cream leading-tight mb-6 text-balance">
-            Famous Cinnamon Buns &<br className="hidden md:block" /> Big
-            Breakfasts in West End
+        <div className="wrap pointer-events-none relative flex h-full flex-col [&_a]:pointer-events-auto pt-8 max-md:items-center max-md:text-center md:justify-center md:pb-[14%] md:pt-0">
+          <OpenStatus className="mb-4 lg:hidden" />
+          <h1 className="max-w-[11ch] text-[clamp(2.5rem,6.3vw,5.75rem)] max-md:max-w-none">
+            Famous cinnamon buns &amp; big breakfasts
           </h1>
-          <p className="font-body text-cream/85 text-lg md:text-xl max-w-2xl mx-auto mb-10 leading-relaxed">
-            Fresh baked every morning. Hearty, Texas-style comfort food just
-            steps from the beach in Roatán, Honduras.
+          <p className="mt-4 max-w-[34ch] text-lg font-medium leading-snug md:mt-6 md:text-xl">
+            Baked fresh every morning, steps from the beach in West End, Roatán.
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-            <Link
-              href="/menu"
-              className="bg-ocean text-white rounded-full px-8 py-3 font-body font-semibold hover:bg-ocean-dark transition text-lg"
-            >
-              View Menu
-            </Link>
-            <a
-              href={siteConfig.googleMapsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="border-2 border-cream text-cream rounded-full px-8 py-3 font-body font-semibold hover:bg-cream hover:text-driftwood transition text-lg"
-            >
-              Get Directions
+          <div className="mt-6 flex flex-wrap gap-3 md:mt-8">
+            <Link href="/menu" className="btn-ink">See the menu</Link>
+            <a href={siteConfig.googleMapsUrl} target="_blank" rel="noopener noreferrer" className="btn-line max-md:hidden">
+              <PinIcon /> Get directions
             </a>
           </div>
-          <p className="font-body text-cream/60 text-sm mt-6">
-            Open 8am – 3pm · Closed Sundays · Breakfast Served All Day
-          </p>
         </div>
       </section>
 
-      {/* Social Proof Section — Real Reviews */}
-      <FadeInSection>
-        <section className="py-20 md:py-28">
-          <div className="mx-auto max-w-container px-6">
-            <h2 className="font-heading text-3xl md:text-4xl text-driftwood mb-4 text-center">
-              What people are saying
-            </h2>
-            <p className="font-body text-text-body/60 text-center mb-12 text-sm">
-              Real reviews from real visitors
+      <section className="band overflow-hidden bg-sea text-white">
+        <div className="wrap grid items-center gap-14 lg:grid-cols-[1fr_1.15fr]">
+          <div>
+            <h2 className="text-[clamp(3rem,7vw,6rem)]">The Mother Clucker</h2>
+            <p className="mt-6 max-w-[44ch] text-lg text-white/95">
+              Our number one seller, and yes, it&apos;s breakfast. Six layers of Texas on an open-faced biscuit, served all day.
             </p>
-            {/* ★ Star Divider */}
-            <div className="flex items-center justify-center gap-2 mb-12 text-sunset">
-              <span className="block w-12 h-px bg-sunset/30" />
-              <span>&#9733; &#9733; &#9733; &#9733; &#9733;</span>
-              <span className="block w-12 h-px bg-sunset/30" />
-            </div>
-            <div className="grid md:grid-cols-3 gap-8">
-              {[
-                {
-                  quote:
-                    "The Texas Benedict is hands down the best breakfast I've ever had on the island. We came back three times in one week.",
-                  author: "Madison's Footsteps",
-                  source: "Travel Blog",
-                },
-                {
-                  quote:
-                    "If you're in West End and don't eat at Sandy Buns, you're doing it wrong. The cinnamon buns are legendary.",
-                  author: "Sally Sees",
-                  source: "Google Review",
-                },
-                {
-                  quote:
-                    "Everything is made from scratch and you can taste the difference. The portions are HUGE. Don't skip the brisket biscuit!",
-                  author: "Lauren B.",
-                  source: "TripAdvisor",
-                },
-              ].map((review) => (
-                <div
-                  key={review.author}
-                  className="bg-cream rounded-2xl p-6 border border-sand shadow-sm"
-                >
-                  <div className="text-sunset mb-3 text-sm">
-                    &#9733;&#9733;&#9733;&#9733;&#9733;
-                  </div>
-                  <p className="font-body text-text-body text-base leading-relaxed mb-4 italic">
-                    &ldquo;{review.quote}&rdquo;
-                  </p>
-                  <p className="font-body text-driftwood font-semibold text-sm">
-                    — {review.author}
-                  </p>
-                  <p className="font-body text-text-body/50 text-xs">
-                    {review.source}
-                  </p>
+            <p className="mt-6 font-display text-5xl text-sun">{hero.price}</p>
+            <Link href="/menu#breakfast" className="btn-sun mt-8">See all breakfasts</Link>
+          </div>
+          <Anatomy />
+        </div>
+      </section>
+
+      <section className="band">
+        <div className="wrap">
+          <div className="mb-10 flex flex-wrap items-end justify-between gap-6 md:mb-14">
+            <h2 className="h-big max-w-[14ch]">Come for the buns, stay for lunch</h2>
+            <Link href="/menu" className="link text-lg">See the full menu</Link>
+          </div>
+          <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-6 lg:gap-5">
+            {favorites.map((d, i) => (
+              <li key={d.name} className={`flex flex-col overflow-hidden rounded-[2rem] p-7 max-lg:last:md:col-span-2 ${tiles[i]}`}>
+                <div className={`relative mb-6 h-56 md:h-64 ${d.art === "bun" ? "lg:h-[22rem]" : ""}`}>
+                  {d.photo ? (
+                    <Image src={d.photo} alt={d.name} fill sizes="(max-width: 768px) 90vw, 600px" className="rounded-2xl object-cover" />
+                  ) : (
+                    <Dish art={d.art} className={`h-full w-full ${d.art === "bun" ? "lg:-mt-3" : ""}`} />
+                  )}
                 </div>
+                <div className="mt-auto flex items-start justify-between gap-4">
+                  <h3 className="text-[1.75rem]">{d.name}</h3>
+                  {d.price && <span className="font-display text-[1.75rem] leading-none">{d.price}</span>}
+                </div>
+                <p className="mt-3 max-w-[56ch] text-base leading-normal">{d.description}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="bg-coral pt-20 md:pt-28">
+        <div className="wrap grid items-center gap-10 lg:grid-cols-[1.3fr_1fr] lg:gap-20">
+          <h2 className="text-[clamp(2.75rem,6.4vw,5.5rem)]">They came for a week. They stayed for breakfast.</h2>
+          <div>
+            <p className="text-xl leading-relaxed">
+              Tim and Shantel Dolan are from Texas, where breakfast means eggs your way, biscuits from scratch and enough food that you skip lunch. They couldn&apos;t find that on the island, so they made it.
+            </p>
+            <Link href="/about" className="btn-ink mt-8">Read our story</Link>
+          </div>
+        </div>
+        <div className="mt-16 md:mt-20">
+          <Billboards />
+        </div>
+      </section>
+
+      {/* Yellow wall, two portholes: this is what the back wall of the cafe looks like. */}
+      <section className="band relative overflow-hidden bg-sun">
+        <div className="absolute inset-0 bg-[repeating-linear-gradient(180deg,transparent_0_88px,rgba(43,21,16,.06)_88px_91px)]" aria-hidden="true" />
+        <div className="wrap relative">
+          <div className="grid items-center gap-8 lg:grid-cols-[15rem_1fr_15rem] lg:gap-12">
+            <Porthole view="turtle" className="hidden w-full lg:block" />
+            <figure className="text-center">
+              <blockquote className="font-display text-[clamp(2.5rem,5.6vw,4.75rem)] leading-[1.02] [text-wrap:balance]">&ldquo;{headline.quote}&rdquo;</blockquote>
+              <figcaption className="mt-5 font-bold">{headline.author}, {headline.source}</figcaption>
+            </figure>
+            <Porthole view="ray" className="hidden w-full lg:block" />
+          </div>
+          <div className="mt-14 grid gap-10 border-t-[3px] border-ink pt-10 md:grid-cols-2 lg:grid-cols-[1fr_1fr_1fr_1fr]">
+            <div className="flex gap-8 lg:flex-col lg:gap-5">
+              {scores.map((s) => (
+                <p key={s.source}>
+                  <span className="flex items-center gap-2 font-display text-5xl leading-none">{s.score}<Star className="h-8 w-8" /></span>
+                  <span className="mt-1.5 block">{s.source}, {s.count}</span>
+                </p>
               ))}
             </div>
+            {reviews.map((r) => (
+              <figure key={r.author}>
+                <blockquote className="text-xl font-bold leading-snug">&ldquo;{r.quote}&rdquo;</blockquote>
+                <figcaption className="mt-3">{r.author}<br />{r.source}</figcaption>
+              </figure>
+            ))}
           </div>
-        </section>
-      </FadeInSection>
+        </div>
+      </section>
 
-      {/* Featured Section */}
-      <FadeInSection>
-        <section className="py-20 md:py-28 bg-sand/40">
-          <div className="mx-auto max-w-container px-6">
-            <div className="grid md:grid-cols-2 gap-12 md:gap-16 items-center">
-              <div>
-                <h2 className="font-heading text-3xl md:text-4xl text-driftwood mb-6">
-                  More than just a bakery
-                </h2>
-                <p className="font-body text-text-body text-lg leading-relaxed mb-4">
-                  Yeah, we&apos;re known for the cinnamon buns. But that&apos;s
-                  just the beginning. The Mother Clucker is our #1 seller, the
-                  brisket nachos are loaded, and the burgers are handmade on
-                  fresh-baked buns.
-                </p>
-                <p className="font-body text-text-body text-lg leading-relaxed mb-6">
-                  Breakfast or lunch — everything here is made fresh and meant
-                  to satisfy.
-                </p>
-                <Link
-                  href="/menu"
-                  className="inline-block font-body text-ocean font-semibold hover:text-ocean-dark transition-colors"
-                >
-                  See the full menu &rarr;
-                </Link>
-              </div>
-              <div className="grid grid-cols-2 gap-3">
-                <ImagePlaceholder
-                  label="The Mother Clucker — #1 Seller"
-                  className="rounded-2xl shadow-md"
-                />
-                <ImagePlaceholder
-                  label="Loaded Brisket Nachos"
-                  className="rounded-xl shadow-md mt-6"
-                  aspectRatio="aspect-[3/4]"
-                />
-                <ImagePlaceholder
-                  label="Handmade Burgers & Fries"
-                  className="rounded-lg shadow-md"
-                  aspectRatio="aspect-[3/4]"
-                />
-                <ImagePlaceholder
-                  label="Famous Cinnamon Buns"
-                  className="rounded-2xl shadow-md -mt-6"
-                />
-              </div>
+      <section className="band">
+        <div className="wrap grid gap-12 lg:grid-cols-[1fr_1.5fr] lg:gap-20">
+          <div>
+            <h2 className="h-big max-w-[10ch]">Worth flying in for</h2>
+            <p className="mt-5 max-w-[38ch]">Some things only come around once a year. Dates and prices go up on Facebook and Instagram first.</p>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <a href={siteConfig.social.facebook} target="_blank" rel="noopener noreferrer" className="btn-ink">Facebook</a>
+              <a href={siteConfig.social.instagram} target="_blank" rel="noopener noreferrer" className="btn-line">Instagram</a>
             </div>
           </div>
-        </section>
-      </FadeInSection>
-
-      {/* Vibe Section — Two Column */}
-      <FadeInSection>
-        <section className="py-20 md:py-28">
-          <div className="mx-auto max-w-container px-6">
-            {/* ★ Star Divider */}
-            <div className="flex items-center justify-center gap-2 mb-12 text-sunset">
-              <span className="block w-16 h-px bg-sunset/30" />
-              <span>&#9733;</span>
-              <span className="block w-16 h-px bg-sunset/30" />
+          <div className="grid gap-5 sm:grid-cols-2">
+            <div className="rounded-[2rem] bg-coral p-8">
+              <h3 className="text-4xl">The Gobbler</h3>
+              <p className="mt-2 font-bold">November, until Thanksgiving</p>
+              <p className="mt-5">Our Thanksgiving sandwich, with sweet potato fries on the side. Here for a limited time, then gone till next year.</p>
             </div>
-            <div className="grid md:grid-cols-2 gap-12 md:gap-16 items-center">
-              <div>
-                <h2 className="font-heading text-3xl md:text-4xl text-driftwood mb-6">
-                  Slow mornings done right
-                </h2>
-                <p className="font-body text-text-body text-lg leading-relaxed mb-4">
-                  Good coffee. Big plates. No rush. Grab a table, catch up with
-                  friends, or just ease into the day.
-                </p>
-                <p className="font-body text-text-body text-lg leading-relaxed">
-                  Whether you&apos;re here for a quick bite or a long breakfast,
-                  Sandy Buns is the kind of place you&apos;ll want to come back
-                  to. Dog-friendly patio, free WiFi, and the best vibes in West
-                  End.
-                </p>
-              </div>
-              <div>
-                <ImagePlaceholder
-                  label="Laid-back mornings at Sandy Buns"
-                  className="rounded-2xl shadow-lg"
-                  aspectRatio="aspect-[4/3]"
-                />
-              </div>
+            <div className="rounded-[2rem] bg-sea p-8 text-white">
+              <h3 className="text-4xl">Christmas buns</h3>
+              <p className="mt-2 font-bold">December, by pre-order</p>
+              <p className="mt-5">Cinnamon rolls and dinner rolls by the dozen. Order on WhatsApp, pick up on Christmas Eve, take all the credit.</p>
             </div>
           </div>
-        </section>
-      </FadeInSection>
+        </div>
+      </section>
 
-      {/* Quick Info Strip */}
-      <FadeInSection>
-        <section className="py-16 bg-driftwood">
-          <div className="mx-auto max-w-container px-6">
-            <div className="grid grid-cols-2 md:grid-cols-5 gap-8 text-center">
-              {[
-                {
-                  icon: (
-                    <svg className="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-                    </svg>
-                  ),
-                  text: "West End, Roatán",
-                  subtext: "Main Road",
-                },
-                {
-                  icon: (
-                    <svg className="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                    </svg>
-                  ),
-                  text: "8am – 3pm Daily",
-                  subtext: "Breakfast served all day",
-                },
-                {
-                  icon: (
-                    <svg className="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M6 18L18 6M6 6l12 12" />
-                    </svg>
-                  ),
-                  text: "Closed Sundays",
-                  subtext: "We rest too",
-                },
-                {
-                  icon: (
-                    <svg className="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
-                    </svg>
-                  ),
-                  text: "Dog Friendly",
-                  subtext: "Bring your pup",
-                },
-                {
-                  icon: (
-                    <svg className="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.14 0M1.394 9.393c5.857-5.858 15.355-5.858 21.213 0" />
-                    </svg>
-                  ),
-                  text: "Free WiFi",
-                  subtext: "Stay connected",
-                },
-              ].map((item, i) => (
-                <div
-                  key={i}
-                  className="flex flex-col items-center text-cream gap-2"
-                >
-                  <div className="text-ocean">{item.icon}</div>
-                  <p className="font-body font-semibold text-sm">{item.text}</p>
-                  <p className="font-body text-cream/50 text-xs">
-                    {item.subtext}
-                  </p>
-                </div>
-              ))}
+      <section className="band bg-sun-pale">
+        <div className="wrap grid gap-10 lg:grid-cols-[1fr_1.5fr] lg:gap-20">
+          <h2 className="h-big max-w-[10ch]">Before you come</h2>
+          <Faq />
+        </div>
+      </section>
+
+      <section className="bg-sea pb-32 pt-20 text-white md:pt-28">
+        <div className="wrap">
+          <div className="mb-12 grid items-end gap-10 md:grid-cols-2 lg:gap-16">
+            <div className="md:self-center">
+              <h2 className="text-[clamp(3rem,7vw,6rem)]">Come hungry</h2>
+              <p className="mt-5 max-w-[34ch] text-xl">Look for the blue porch with a giant bun on the roof. You&apos;ll manage.</p>
             </div>
+            <Porch className="w-full" />
           </div>
-        </section>
-      </FadeInSection>
-
-      {/* FAQ Section */}
-      <FadeInSection>
-        <section className="py-20 md:py-28 bg-ocean-light/30">
-          <div className="mx-auto max-w-container px-6">
-            <h2 className="font-heading text-3xl md:text-4xl text-driftwood mb-4 text-center">
-              Frequently Asked Questions
-            </h2>
-            <p className="font-body text-text-body/60 text-center mb-12 max-w-xl mx-auto">
-              Everything you need to know before you visit Sandy Buns in West End, Roatán.
-            </p>
-            <FAQAccordion />
-            <FAQJsonLd />
-          </div>
-        </section>
-      </FadeInSection>
-
-      {/* CTA Section */}
-      <FadeInSection>
-        <section className="py-20 md:py-28">
-          <div className="mx-auto max-w-container px-6 text-center">
-            <h2 className="font-heading text-4xl md:text-5xl text-driftwood mb-4">
-              Come hungry
-            </h2>
-            <p className="font-body text-text-body mb-8 max-w-lg mx-auto">
-              We&apos;re on Main Road in West End, Roatán. Open Monday–Saturday, 8am–3pm.{" "}
-              <Link href="/visit" className="text-ocean hover:text-ocean-dark transition-colors underline">
-                See directions & hours
-              </Link>
-            </p>
-            <a
-              href={siteConfig.googleMapsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-block bg-ocean text-white rounded-full px-10 py-4 font-body font-semibold hover:bg-ocean-dark transition text-lg"
-            >
-              Get Directions
-            </a>
-          </div>
-        </section>
-      </FadeInSection>
+          <FindUs />
+        </div>
+      </section>
     </>
   );
 }
