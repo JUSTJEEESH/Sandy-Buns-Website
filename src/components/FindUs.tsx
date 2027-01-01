@@ -16,7 +16,7 @@ export default function FindUs() {
   return (
     <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
       <div>
-        <OpenStatus className="text-lg text-sun" />
+        <OpenStatus className="text-lg text-white" />
         <dl className="mt-5">
           {facts.map(([term, text]) => (
             <div key={term} className="border-t-2 border-white/25 py-5 sm:grid sm:grid-cols-[9rem_1fr] sm:gap-4">

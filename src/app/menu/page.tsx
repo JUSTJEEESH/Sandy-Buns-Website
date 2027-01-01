@@ -2,13 +2,14 @@ import type { Metadata } from "next";
 import { BreadcrumbJsonLd } from "@/components/JsonLd";
 import MenuBrowser from "@/components/MenuBrowser";
 import { CinnamonBun } from "@/components/art";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Menu: Breakfast, Burgers & Bakery",
+export const metadata: Metadata = pageMetadata({
+  title: "Menu & Prices: Breakfast, Burgers, Brisket, Bakery",
   description:
-    "Full menu and prices for Sandy Buns Bakery & Cafe in West End, Roatán. Famous cinnamon buns, Texas Benedict, smoked brisket, handmade burgers and more. Breakfast served all day.",
-  alternates: { canonical: "/menu" },
-};
+    "Full Sandy Buns menu with prices. Breakfast all day from $5, handmade burgers, smoked brisket, salads, smoothies and fresh cinnamon buns in West End, Roatán.",
+  path: "/menu",
+});
 
 export default function MenuPage() {
   return (

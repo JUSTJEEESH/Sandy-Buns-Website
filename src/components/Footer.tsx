@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { guides } from "@/lib/guides";
 import { siteConfig } from "@/lib/siteConfig";
 import { LogoMark, Wordmark } from "./Logo";
 import FloatingArmadillo from "./FloatingArmadillo";
@@ -29,6 +30,10 @@ export default function Footer() {
             <li><Link className={item} href="/menu">Menu</Link></li>
             <li><Link className={item} href="/about">Our story</Link></li>
             <li><Link className={item} href="/visit">Visit us</Link></li>
+            {guides.map((g) => (
+              <li key={g.slug}><Link className={item} href={`/${g.slug}`}>{g.label}</Link></li>
+            ))}
+            <li><Link className={item} href="/es" hrefLang="es" lang="es">Español</Link></li>
           </ul>
         </nav>
         <div>

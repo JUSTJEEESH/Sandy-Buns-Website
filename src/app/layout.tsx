@@ -14,41 +14,14 @@ export const viewport: Viewport = { themeColor: "#FFC93C" };
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default:
-      "Sandy Buns Bakery & Cafe: Famous Cinnamon Buns in West End, Roatán",
-    template: "%s | Sandy Buns, West End, Roatán",
+    default: siteConfig.name,
+    template: "%s | Sandy Buns",
   },
-  description:
-    "Famous cinnamon buns and big Texas-style breakfasts in West End, Roatán. Fresh baked every morning. Breakfast served all day. Burgers, brisket, and bakery too.",
-  openGraph: {
-    type: "website",
-    locale: "en_US",
-    url: siteConfig.url,
-    siteName: siteConfig.name,
-    title:
-      "Sandy Buns Bakery & Cafe: Famous Cinnamon Buns in West End, Roatán",
-    description:
-      "Famous cinnamon buns and big Texas-style breakfasts in West End, Roatán. Fresh baked every morning. Breakfast served all day.",
-    images: [
-      {
-        url: "/images/og.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Sandy Buns Bakery & Cafe, best Breakfast in West End, Roatán, Honduras",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title:
-      "Sandy Buns Bakery & Cafe: Famous Cinnamon Buns in West End, Roatán",
-    description:
-      "Famous cinnamon buns and big Texas-style breakfasts. Fresh baked every morning in West End, Roatán.",
-    images: ["/images/og.jpg"],
-  },
-  robots: {
-    index: true,
-    follow: true,
+  description: siteConfig.description,
+  robots: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
+  verification: {
+    google: siteConfig.verification.google || undefined,
+    other: siteConfig.verification.bing ? { "msvalidate.01": siteConfig.verification.bing } : undefined,
   },
 };
 

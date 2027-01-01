@@ -11,14 +11,17 @@ export const siteConfig = {
   shortName: "Sandy Buns",
   description:
     "Famous cinnamon buns and big Texas-style breakfasts in West End, Roatán, Honduras. Fresh baked every morning. Breakfast served all day.",
-  url: "https://sandybuns.netlify.app",
+  /** Set NEXT_PUBLIC_SITE_URL in Netlify when the custom domain is connected. Everything follows it. */
+  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://sandybuns.netlify.app").replace(/\/$/, ""),
+  /** Paste the codes from Google Search Console and Bing Webmaster Tools here. */
+  verification: { google: "", bing: "" },
   phone: "+504 9675-6363",
   phoneHref: `tel:+${whatsappNumber}`,
   whatsappUrl: `https://wa.me/${whatsappNumber}`,
   whatsappOrderUrl: `https://wa.me/${whatsappNumber}?text=${encodeURIComponent("Hi Sandy Buns! I'd like to place a takeout order: ")}`,
   address: {
-    street: "Main Road, West End",
-    full: "Main Road, West End, Roatán, Honduras",
+    street: "West End Road, West End",
+    full: "West End Road, West End, Roatán, Honduras",
   },
   hours: {
     /** Roatán has no daylight saving time. */
@@ -39,5 +42,7 @@ export const siteConfig = {
   social: {
     facebook: "https://www.facebook.com/SandyBunsRoatan",
     instagram: "https://www.instagram.com/sandybunsbakerycafe",
+    tripadvisor:
+      "https://www.tripadvisor.com/Restaurant_Review-g303875-d7270148-Reviews-Sandy_Buns_Bakery_Cafe-West_End_Roatan_Bay_Islands.html",
   },
 };

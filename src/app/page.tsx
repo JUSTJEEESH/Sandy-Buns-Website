@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import Billboards from "@/components/Billboards";
@@ -11,6 +12,16 @@ import { Boat, Cloud, Dish, Palm, Porch, Porthole, Rays, Star, Waves } from "@/c
 import { popularPicks } from "@/lib/menuData";
 import { headline, reviews, scores } from "@/lib/reviews";
 import { siteConfig } from "@/lib/siteConfig";
+import { homeLanguages, pageMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = pageMetadata({
+  title: "Sandy Buns: Breakfast, Bakery & Burgers in West End, Roatán",
+  description:
+    "Famous cinnamon buns, big Texas-style breakfasts served all day, burgers and smoked brisket in West End, Roatán. Rated 4.9 on Google. Open 8am to 3pm.",
+  path: "/",
+  absolute: true,
+  languages: homeLanguages,
+});
 
 const [hero, ...favorites] = popularPicks;
 

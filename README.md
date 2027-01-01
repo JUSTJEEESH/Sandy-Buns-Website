@@ -15,6 +15,8 @@ Production website for Sandy Buns Bakery & Cafe in West End, Roatán, Honduras.
 - `/menu` Full menu with section jumps and search
 - `/about` Tim and Shantel's story
 - `/visit` Map, hours, contact, FAQ
+- `/breakfast-roatan`, `/cinnamon-buns-roatan`, `/burgers-brisket-roatan`, `/roatan-cruise-day-food` Search guides, from `src/lib/guides.ts`
+- `/es` Spanish home page (its dishes and prices are in `src/app/es/page.tsx`)
 
 `/gallery` redirects to `/menu` until there are real photos.
 
@@ -27,11 +29,18 @@ Production website for Sandy Buns Bakery & Cafe in West End, Roatán, Honduras.
 | Menu items and prices | `src/lib/menuData.ts` |
 | Reviews and scores | `src/lib/reviews.ts` (exact quotes only) |
 | FAQ | `src/lib/faqData.ts` |
+| Search guides | `src/lib/guides.ts` |
+| Google and Bing verification codes | `verification` in `src/lib/siteConfig.ts` |
 
 To replace a dish illustration with a photo, put the file in `public/images/` and add
 `photo: "/images/your-photo.jpg"` to that dish in `popularPicks` (`src/lib/menuData.ts`).
 
 All illustrations are code, in `src/components/art.tsx`.
+
+## Getting found
+
+See [docs/GET-FOUND.md](docs/GET-FOUND.md) for the domain, Google and Bing steps. Every push to `main`
+tells Bing and other IndexNow engines about the site (`.github/workflows/indexnow.yml`).
 
 ## Easter eggs
 
