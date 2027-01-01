@@ -2,13 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { BreadcrumbJsonLd } from "@/components/JsonLd";
 import { Boat, CinnamonBun, Cloud, Dish, Palm, Waves } from "@/components/art";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Our Story: Meet Tim & Shantel Dolan",
+export const metadata: Metadata = pageMetadata({
+  title: "Our Story: Texas Cooking in West End, Roatán",
   description:
-    "Meet Tim and Shantel Dolan, the Texas couple behind Sandy Buns Bakery & Cafe. From Texas A&M tailgates to a Caribbean kitchen in West End, Roatán.",
-  alternates: { canonical: "/about" },
-};
+    "Meet Tim and Shantel Dolan, the Texas couple behind Sandy Buns Bakery & Cafe in West End, Roatán.",
+  path: "/about",
+});
 
 const values = [
   { title: "Made fresh daily", text: "Every biscuit, every bun, every sauce, made from scratch each morning. No shortcuts, no pre-made anything.", art: <CinnamonBun id="v" className="h-40" />, bg: "bg-sun" },

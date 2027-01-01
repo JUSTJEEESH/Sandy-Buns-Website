@@ -4,13 +4,14 @@ import Faq from "@/components/Faq";
 import FindUs from "@/components/FindUs";
 import { BreadcrumbJsonLd } from "@/components/JsonLd";
 import { Porch } from "@/components/art";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Visit Us: Hours, Location & Directions",
+export const metadata: Metadata = pageMetadata({
+  title: "Hours, Map & Directions in West End, Roatán",
   description:
-    "Find Sandy Buns Bakery & Cafe on Main Road in West End, Roatán. Breakfast served all day. Directions, hours, phone and WhatsApp.",
-  alternates: { canonical: "/visit" },
-};
+    "Find Sandy Buns on the main road in West End, Roatán, near Half Moon Bay. Opening hours, map, parking, payment, phone and WhatsApp.",
+  path: "/visit",
+});
 
 export default function VisitPage() {
   return (
@@ -33,6 +34,9 @@ export default function VisitPage() {
           <div>
             <h2 className="h-big max-w-[10ch]">Before you come</h2>
             <Link href="/menu" className="btn-ink mt-8">Pick your breakfast</Link>
+            <p className="mt-6 max-w-[34ch]">
+              Coming off a ship? Read our <Link href="/roatan-cruise-day-food" className="link">cruise day guide</Link>.
+            </p>
           </div>
           <Faq />
         </div>

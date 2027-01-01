@@ -5,7 +5,9 @@ import { menuSections } from "@/lib/menuData";
 function RestaurantJsonLd() {
   const schema = {
     "@context": "https://schema.org",
-    "@type": "Restaurant",
+    "@type": ["Restaurant", "Bakery"],
+    "@id": `${siteConfig.url}/#restaurant`,
+    alternateName: ["Sandy Buns", "Sandy Buns Bakery", "Sandy Buns Roatan"],
     name: siteConfig.name,
     image: `${siteConfig.url}/images/og.jpg`,
     url: siteConfig.url,
@@ -14,7 +16,7 @@ function RestaurantJsonLd() {
     address: {
       "@type": "PostalAddress",
       streetAddress: siteConfig.address.street,
-      addressLocality: "Roatán",
+      addressLocality: "West End, Roatán",
       addressRegion: "Islas de la Bahía",
       addressCountry: "HN",
     },
@@ -46,7 +48,10 @@ function RestaurantJsonLd() {
     acceptsReservations: "No",
     paymentAccepted: "Cash, Credit Card, Debit Card, PayPal, Bank transfer",
     currenciesAccepted: "USD, HNL",
-    sameAs: [siteConfig.social.facebook, siteConfig.social.instagram],
+    sameAs: [siteConfig.social.facebook, siteConfig.social.instagram, siteConfig.social.tripadvisor],
+    hasMap: siteConfig.googleMapsUrl,
+    areaServed: "Roatán",
+    knowsLanguage: ["en", "es"],
     amenityFeature: [
       { "@type": "LocationFeatureSpecification", name: "Free WiFi", value: true },
       { "@type": "LocationFeatureSpecification", name: "Dog Friendly", value: true },

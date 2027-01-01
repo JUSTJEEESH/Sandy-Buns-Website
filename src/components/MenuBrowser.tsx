@@ -139,15 +139,18 @@ export default function MenuBrowser() {
               </div>
             </div>
             <div className="space-y-14">
-              {g.categories.map((c) => (
+              {g.categories.map((c) => {
+                const titled = g.categories.length > 1 || g.id === "breakfast";
+                const ItemHeading = titled ? "h4" : "h3";
+                return (
                 <div key={c.title}>
-                  {g.categories.length > 1 || g.id === "breakfast" ? <h3 className="mb-6 text-[1.75rem] text-sea">{c.title}</h3> : null}
+                  {titled ? <h3 className="mb-6 text-[1.75rem] text-sea">{c.title}</h3> : null}
                   {c.subtitle && <p className="mb-6 font-bold text-sea">{c.subtitle}</p>}
                   <ul className="grid gap-x-12 gap-y-8 md:grid-cols-2">
                     {c.items.map((i) => (
                       <li key={i.name}>
                         <div className="flex items-baseline justify-between gap-4">
-                          <h4 className="text-lg font-bold leading-snug">{i.name}</h4>
+                          <ItemHeading className="!font-body text-lg !font-bold !leading-snug">{i.name}</ItemHeading>
                           {i.price && <span className="shrink-0 text-lg font-bold">{i.price}</span>}
                         </div>
                         {i.popular && <span className="mt-1.5 inline-block rounded-full bg-sun px-3 py-0.5 text-sm font-bold">Fan favorite</span>}
@@ -162,7 +165,8 @@ export default function MenuBrowser() {
                   )}
                   {c.note && !q && <p className="mt-8 rounded-2xl bg-sun-pale px-6 py-4">{c.note}</p>}
                 </div>
-              ))}
+                );
+              })}
             </div>
           </div>
         </section>
