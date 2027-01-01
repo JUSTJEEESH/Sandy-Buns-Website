@@ -41,7 +41,7 @@ export const faqItems = [
   {
     question: "What payment methods do you accept?",
     answer:
-      "We accept cash in both US dollars and Honduran lempiras. We also accept PayPal and bank transfers. We do not accept credit or debit cards at this time.",
+      "Yes, we take cards! We also accept cash in US dollars and Honduran lempiras, PayPal and bank transfers.",
   },
   {
     question: "Do you have WiFi?",

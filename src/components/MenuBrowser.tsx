@@ -172,7 +172,7 @@ export default function MenuBrowser() {
         <div className="flex flex-wrap items-center justify-between gap-6 rounded-[2rem] bg-sea p-8 text-white md:p-12">
           <div>
             <h2 className="text-4xl">Want it to go?</h2>
-            <p className="mt-3">Message your order and we&apos;ll have it ready. Cash, PayPal or bank transfer, no cards.</p>
+            <p className="mt-3">Message your order and we&apos;ll have it ready. Pay by card, cash, PayPal or bank transfer.</p>
           </div>
           <a href={siteConfig.whatsappOrderUrl} target="_blank" rel="noopener noreferrer" className="btn-sun">
             <WhatsAppIcon /> Order on WhatsApp
